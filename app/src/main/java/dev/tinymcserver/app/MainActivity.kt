@@ -33,7 +33,13 @@ class MainActivity : ComponentActivity() {
         requestNotifPermissionIfNeeded()
         setContent {
             TinyTheme {
-                AppNav()
+                val rtl = dev.tinymcserver.app.core.i18n.I18n.revision >= 0 &&
+                    dev.tinymcserver.app.core.i18n.I18n.current == dev.tinymcserver.app.core.i18n.AppLanguage.AR
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalLayoutDirection provides
+                        if (rtl) androidx.compose.ui.unit.LayoutDirection.Rtl
+                        else androidx.compose.ui.unit.LayoutDirection.Ltr,
+                ) { AppNav() }
             }
         }
     }

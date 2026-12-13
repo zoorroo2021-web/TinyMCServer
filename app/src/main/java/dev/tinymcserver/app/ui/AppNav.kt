@@ -33,6 +33,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import dev.tinymcserver.app.ui.screens.AboutScreen
+import dev.tinymcserver.app.ui.screens.MainBottomBar
+import dev.tinymcserver.app.ui.screens.InstancePickerScreen
+import dev.tinymcserver.app.ui.screens.CreateMenuScreen
+import dev.tinymcserver.app.ui.screens.AccountScreen
 import dev.tinymcserver.app.ui.screens.BackupScreen
 import dev.tinymcserver.app.ui.screens.ConsoleScreen
 import dev.tinymcserver.app.ui.screens.CreateWizardScreen
@@ -103,6 +107,7 @@ fun AppNav() {
     // 否则会被叠加两次，顶部和底部出现双倍留白。
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
+        bottomBar = { MainBottomBar(nav) },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { pad ->
         // 关闭页面切换动画：既是工具类应用的观感偏好，
@@ -117,6 +122,11 @@ fun AppNav() {
             popExitTransition = { ExitTransition.None },
         ) {
             composable("list") { InstanceListScreen(vm, nav) }
+            composable("pick/{target}", arguments = listOf(navArgument("target") { type = NavType.StringType })) { e ->
+                InstancePickerScreen(vm, nav, e.arguments?.getString("target").orEmpty())
+            }
+            composable("create") { CreateMenuScreen(nav) }
+            composable("account") { AccountScreen() }
             composable("frp") { FrpScreen(nav) }
             composable(
                 "frpConsole/{id}",

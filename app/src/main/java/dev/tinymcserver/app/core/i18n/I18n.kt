@@ -10,7 +10,8 @@ enum class AppLanguage(val code: String, val displayName: String) {
     EN("en", "English"),
     FR("fr", "Français"),
     ES("es", "Español"),
-    RU("ru", "Русский");
+    RU("ru", "Русский"),
+    AR("ar", "العربية");
 
     companion object {
         fun fromCode(code: String?): AppLanguage? = entries.firstOrNull { it.code == code }
@@ -56,6 +57,7 @@ object I18n {
             c.startsWith("fr") -> AppLanguage.FR
             c.startsWith("es") -> AppLanguage.ES
             c.startsWith("ru") -> AppLanguage.RU
+            c.startsWith("ar") -> AppLanguage.AR
             else -> AppLanguage.EN
         }
     }
@@ -75,12 +77,17 @@ object I18n {
             AppLanguage.FR -> FR_TABLE
             AppLanguage.ES -> ES_TABLE
             AppLanguage.RU -> RU_TABLE
+            AppLanguage.AR -> AR_TABLE
         }
         _rev.intValue = _rev.intValue + 1
     }
 
     fun translate(zh: String): String =
-        if (current == AppLanguage.ZH) zh else table[zh] ?: zh
+        when {
+            current == AppLanguage.ZH -> zh
+            current == AppLanguage.AR -> table[zh] ?: EN_TABLE[zh] ?: zh
+            else -> table[zh] ?: zh
+        }
 }
 
 /**

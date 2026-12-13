@@ -7,18 +7,18 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val Green = Color(0xFF7CB342)
-private val GreenDark = Color(0xFF33691E)
-private val Bg = Color(0xFF0F1419)
-private val Surface = Color(0xFF1A2129)
-private val SurfaceVar = Color(0xFF232C36)
+private val Green = Color(0xFFFFAA3C)
+private val GreenDark = Color(0xFF8A4B00)
+private val Bg = Color(0xFF10141E)
+private val Surface = Color(0xFF1C2230)
+private val SurfaceVar = Color(0xFF262D3E)
 
 private val DarkScheme = darkColorScheme(
     primary = Green,
     onPrimary = Color.Black,
     primaryContainer = GreenDark,
     onPrimaryContainer = Color.White,
-    secondary = Color(0xFF80CBC4),
+    secondary = Color(0xFFFFCC80),
     background = Bg,
     onBackground = Color(0xFFE6E9EC),
     surface = Surface,
@@ -29,8 +29,8 @@ private val DarkScheme = darkColorScheme(
 )
 
 private val LightScheme = lightColorScheme(
-    primary = GreenDark,
-    secondary = Color(0xFF00695C),
+    primary = Color(0xFFC77700),
+    secondary = Color(0xFF8A4B00),
     background = Color(0xFFF6F8F5),
     surface = Color.White,
 )
